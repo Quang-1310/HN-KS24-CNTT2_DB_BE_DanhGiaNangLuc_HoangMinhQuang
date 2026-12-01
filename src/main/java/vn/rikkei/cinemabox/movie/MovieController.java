@@ -13,9 +13,11 @@ import org.springframework.web.bind.annotation.RestController;
 public class MovieController {
 
     private final MovieService movieService;
+    private final ShowTimeService showTimeService;
 
-    public MovieController(MovieService movieService) {
+    public MovieController(MovieService movieService, ShowTimeService showTimeService) {
         this.movieService = movieService;
+        this.showTimeService = showTimeService;
     }
 
     /** GET /api/movies/1 */
@@ -28,5 +30,10 @@ public class MovieController {
     @GetMapping
     public List<MovieResponse> list(@RequestParam(required = false) String genre) {
         return movieService.list(genre);
+    }
+
+    @GetMapping("/{id}/showtimes")
+    public ShowtimeResponse getShowTimeById(@PathVariable Long id){
+        return showTimeService.getShowTimeById(id);
     }
 }
